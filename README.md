@@ -16,7 +16,7 @@ Add this gem to your Rails project's Gemfile:
 
 ```ruby
 gem 'aws-sdk-rails', '~> 5'
-gem 'aws-actiondispatch-dynamodb', '~> 1'
+gem 'aws-actiondispatch-dynamodb', '~> 2'
 ```
 
 Then run `bundle install`.
@@ -72,6 +72,32 @@ For more information about this feature and configuration options, see the
 [Configuration](https://docs.aws.amazon.com/sdk-for-ruby/aws-sessionstore-dynamodb/api/Aws/SessionStore/DynamoDB/Configuration.html)
 class and the
 [GitHub repository](https://github.com/aws/aws-sessionstore-dynamodb-ruby).
+
+### Session serialization
+
+As of version 2, session data is serialized as JSON by default. Earlier versions
+used Ruby's `Marshal`.
+
+Session data must be made of JSON-compatible types (strings, numbers, booleans,
+arrays, and hashes with string keys). Symbol keys are read back as strings, and
+objects such as `Time` or custom classes are not preserved.
+
+If you are upgrading and your table has existing sessions, they were written
+with `Marshal` and cannot be read by the default `:json` serializer. Set
+`:serializer` to `:json_allow_marshal` so that existing sessions can still be
+read while new sessions are written as JSON:
+
+```ruby
+options = {
+  table_name: '_your_app_session',
+  serializer: :json_allow_marshal
+}
+Rails.application.config.session_store :dynamo_db_store, **options
+```
+
+`:json_allow_marshal` still reads session data with `Marshal`, so use it only
+while migrating. Once the old sessions have expired, remove the option to use
+`:json`.
 
 ### Configuration file generator
 
