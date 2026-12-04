@@ -1,6 +1,9 @@
 Unreleased Changes
 ------------------
 
+2.0.0 (2026-12-04)
+------------------
+
 * Feature - [Major Version] Bump `aws-sessionstore-dynamodb` version to `~> 4`. The default `:serializer` is now `:json` instead of `:marshal`. To migrate existing sessions, set `:serializer` to `:json_allow_marshal`.
 
 1.0.0 (2024-11-21)
