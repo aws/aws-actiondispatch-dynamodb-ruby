@@ -66,6 +66,11 @@ module ActionDispatch
         store = ActionDispatch::Session::DynamoDbStore.new(nil, options)
         assert_equal store.config.secret_key, secret_key
       end
+
+      it 'serializes session data as JSON by default' do
+        store = ActionDispatch::Session::DynamoDbStore.new(nil, options)
+        assert_equal :json, store.config.serializer
+      end
     end
   end
 end
