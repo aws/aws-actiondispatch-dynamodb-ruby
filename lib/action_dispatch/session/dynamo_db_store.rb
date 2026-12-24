@@ -23,7 +23,9 @@ module ActionDispatch
         options[:config_file] ||= config_file
         options[:secret_key] ||= Rails.application.secret_key_base
         @middleware = Aws::SessionStore::DynamoDB::RackMiddleware.new(app, options)
-        config.dynamo_db_client.config.user_agent_frameworks << 'aws-actiondispatch-dynamodb'
+        frameworks = config.dynamo_db_client.config.user_agent_frameworks
+        framework = 'aws-actiondispatch-dynamodb'
+        frameworks << framework unless frameworks.include?(framework)
         super
       end
 
