@@ -8,7 +8,12 @@ module ActionDispatch
   module Session
     class DynamoDbStoreTest < ActiveSupport::TestCase
       let(:options) do
-        { dynamo_db_client: Aws::DynamoDB::Client.new(stub_responses: true) }
+        {
+          dynamo_db_client: Aws::DynamoDB::Client.new(
+            stub_responses: true,
+            user_agent_frameworks: []
+          )
+        }
       end
 
       def setup_env
@@ -70,6 +75,13 @@ module ActionDispatch
       it 'serializes session data as JSON by default' do
         store = ActionDispatch::Session::DynamoDbStore.new(nil, options)
         assert_equal :json, store.config.serializer
+      end
+
+      it 'adds its user agent framework once when reusing a client' do
+        2.times { ActionDispatch::Session::DynamoDbStore.new(nil, options) }
+
+        frameworks = options[:dynamo_db_client].config.user_agent_frameworks
+        assert_equal 1, frameworks.count('aws-actiondispatch-dynamodb')
       end
     end
   end
