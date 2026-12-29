@@ -1,6 +1,9 @@
 Unreleased Changes
 ------------------
 
+2.0.1 (2026-12-29)
+------------------
+
 * Issue - Avoid duplicate `aws-actiondispatch-dynamodb` entries in client User-Agent framework lists.
 
 2.0.0 (2026-12-04)
